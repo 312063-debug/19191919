@@ -1,0 +1,268 @@
+/* 整體容器設定 */
+.contact-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+/* 標題區塊 */
+.contact-hero {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.breadcrumb {
+    font-size: 0.8rem;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.contact-hero h1 {
+    font-size: 2rem;
+    color: #004a99; /* 接近圖片的深藍色 */
+    margin: 0;
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: #004a99;
+    margin: 0;
+    font-weight: bold;
+}
+
+/* 主體排版：左圖右文感 */
+.contact-container {
+    display: flex;
+    gap: 40px;
+    background-color: #f9f6f0; /* 圖片中的米色底 */
+    padding: 40px;
+    border-radius: 4px;
+}
+
+/* 左側說明 */
+.contact-info {
+    flex: 1;
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.contact-info h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    display: inline-block;
+}
+
+/* 右側表單 */
+.contact-form {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-group label.required::before {
+    content: "* ";
+    color: #e74c3c;
+}
+
+/* 輸入框樣式 */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.radio-group {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+/* 按鈕樣式 */
+.form-submit {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.form-submit button {
+    background-color: #fff;
+    border: 1px solid #004a99;
+    color: #004a99;
+    padding: 10px 40px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.form-submit button:hover {
+    background-color: #004a99;
+    color: #fff;
+}
+
+/* 響應式調整 */
+
+/* 平板尺寸 (768px ~ 1024px) */
+@media (max-width: 1024px) {
+    .contact-page {
+        max-width: 700px;
+    }
+    
+    .contact-container {
+        gap: 30px;
+        padding: 35px;
+    }
+    
+    .contact-hero h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* 手機尺寸 (最大 768px) */
+@media (max-width: 768px) {
+    .contact-page {
+        max-width: 100%;
+    }
+    
+    .contact-hero {
+        padding: 25px 0;
+    }
+    
+    .contact-hero h1 {
+        font-size: 1.6rem;
+    }
+    
+    .subtitle {
+        font-size: 0.95rem;
+    }
+    
+    .contact-container {
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+    }
+    
+    .contact-info {
+        font-size: 0.85rem;
+    }
+    
+    .contact-info h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-row {
+        flex-direction: column;
+    }
+    
+    .form-group label {
+        font-size: 0.85rem;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+        font-size: 0.85rem;
+    }
+    
+    .form-submit button {
+        padding: 10px 35px;
+        font-size: 0.95rem;
+    }
+}
+
+/* 小手機尺寸 (最大 480px) */
+@media (max-width: 480px) {
+    .contact-hero {
+        padding: 20px 0;
+    }
+    
+    .breadcrumb {
+        font-size: 0.75rem;
+    }
+    
+    .contact-hero h1 {
+        font-size: 1.4rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .contact-container {
+        padding: 20px 15px;
+        gap: 20px;
+        border-radius: 3px;
+    }
+    
+    .contact-info {
+        font-size: 0.8rem;
+        line-height: 1.7;
+    }
+    
+    .contact-info h2 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+    
+    .contact-form {
+        gap: 12px;
+    }
+    
+    .form-group label {
+        font-size: 0.8rem;
+        margin-bottom: 4px;
+    }
+    
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+        padding: 7px;
+        font-size: 0.8rem;
+    }
+    
+    .radio-group {
+        font-size: 0.8rem;
+    }
+    
+    .form-submit {
+        margin-top: 15px;
+    }
+    
+    .form-submit button {
+        padding: 9px 30px;
+        font-size: 0.9rem;
+        border-radius: 18px;
+        gap: 8px;
+    }
+}

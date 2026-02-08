@@ -1,0 +1,370 @@
+/* ==================================== */
+/* 通用基礎樣式 (Reset and Base) */
+/* ==================================== */
+section {
+    width: 80%; /* 確保內容居中且有足夠邊界 */
+    margin: 40px auto;
+    padding: 30px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+    color: #4A4A4A;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px; /* 圖片圓角 */
+}
+
+
+/* ==================================== */
+/* Section 1: 經典左右排版 (Flex 佈局) */
+/* ==================================== */
+#interest-1-digital-art-intro .content-wrapper-left-img {
+    display: flex;
+    align-items: center; /* 垂直居中對齊 */
+    gap: 30px;
+}
+
+#interest-1-digital-art-intro .image-area {
+    flex: 1; /* 圖片佔據 1 份寬度 */
+    min-width: 300px;
+}
+
+#interest-1-digital-art-intro .text-area {
+    flex: 2; /* 文字佔據 2 份寬度 */
+}
+
+/* RWD: 小螢幕時堆疊 */
+@media (max-width: 768px) {
+    #interest-1-digital-art-intro .content-wrapper-left-img {
+        flex-direction: column;
+    }
+}
+
+
+/* ==================================== */
+/* Section 2: 卡片式排版 (Grid 佈局) */
+/* ==================================== */
+#interest-2-tools-and-skills .card-grid-container {
+    display: grid;
+    /* 三欄佈局，自動調整寬度 */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.interest-card {
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+    overflow: hidden; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.interest-card:hover {
+    transform: translateY(-5px); /* 滑鼠移入時輕微上浮 */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.interest-card .image-area {
+    height: 200px; /* 固定圖片高度 */
+    overflow: hidden;
+}
+
+.interest-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 確保圖片填滿區域 */
+    border-radius: 0; 
+}
+
+.interest-card .text-area {
+    padding: 15px;
+}
+
+.interest-card h3 {
+    color: #c95e5e;
+    margin-top: 0;
+}
+
+
+/* ==================================== */
+/* Section 3: 圖片佔滿區塊 (背景圖與文字疊加) */
+/* ==================================== */
+#interest-3-inspiration-and-feeling .full-width-image-container {
+    position: relative;
+    height: 400px; /* 設定區塊高度 */
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#interest-3-inspiration-and-feeling img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6); /* 讓圖片變暗，文字更清晰 */
+}
+
+#interest-3-inspiration-and-feeling .overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* 絕對居中 */
+    color: white;
+    text-align: center;
+    max-width: 80%;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.3); /* 半透明背景，增強可讀性 */
+    border-radius: 5px;
+}
+
+#interest-3-inspiration-and-feeling h3 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: white;
+}
+
+
+/* ==================================== */
+/* Section 4: 圖片文字交錯排版 (Z 字形) */
+/* ==================================== */
+.zigzag-layout .item-row {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.zigzag-layout .image-area,
+.zigzag-layout .text-area {
+    flex: 1; /* 均分寬度 */
+}
+
+
+/* 第二組：圖片右 (使用 row-reverse 反轉順序) */
+.zigzag-layout .right-image {
+    flex-direction: row-reverse;
+    text-align: right; /* 文字靠右對齊 */
+}
+
+.zigzag-layout .right-image .text-area {
+    padding-right: 0;
+    padding-left: 20px;
+}
+
+.zigzag-layout .left-image .text-area {
+    padding-left: 0;
+    padding-right: 20px;
+}
+
+/* RWD: 小螢幕時再次堆疊，並統一對齊 */
+/* 基本重置與背景 */
+body {
+    background-color: #f4f7f6;
+    font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft JhengHei", sans-serif;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+/* 角色卡片通用樣式 */
+.character-card {
+    background: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border-left: 8px solid #ccc; /* 預設邊框 */
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+}
+
+.character-header h2 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #2c3e50;
+}
+
+.character-header .title {
+    margin: 5px 0 15px;
+    font-style: italic;
+    color: #7f8c8d;
+    font-weight: bold;
+}
+
+.content h3 {
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 10px;
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+.content ul {
+    list-style: none;
+    padding: 0;
+}
+
+.content li {
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.content li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #9b59b6;
+}
+
+/* 角色個別代表色配置 */
+#frieren {
+    border-left-color: #a2d2ff; /* 芙莉蓮：天空藍 */
+    background: linear-gradient(to right, #ffffff, #f0f7ff);
+}
+
+#fern {
+    border-left-color: #9b59b6; /* 菲倫：深紫色 */
+    background: linear-gradient(to right, #ffffff, #f5f0f7);
+}
+
+#stark {
+    border-left-color: #e74c3c; /* 休塔爾克：戰士紅 */
+    background: linear-gradient(to right, #ffffff, #fff0f0);
+}
+
+/* 強調文字 */
+strong {
+    color: #2c3e50;
+    background: rgba(0,0,0,0.05);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* ===== RWD 響應式設計 ===== */
+
+/* 平板尺寸 (768px ~ 1024px) */
+@media (max-width: 1024px) {
+    body {
+        padding: 15px;
+    }
+    
+    main {
+        max-width: 700px;
+    }
+    
+    .character-card {
+        padding: 20px;
+    }
+    
+    .character-header h2 {
+        font-size: 1.6rem;
+    }
+}
+
+/* 手機尺寸 (最大 768px) */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    main {
+        max-width: 100%;
+    }
+    
+    .character-card {
+        padding: 18px;
+        border-radius: 12px;
+        border-left-width: 6px;
+    }
+    
+    .character-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .character-header .title {
+        font-size: 0.95rem;
+    }
+    
+    .content h3 {
+        font-size: 1.1rem;
+        margin-top: 15px;
+    }
+    
+    .content li {
+        font-size: 0.95rem;
+        margin-bottom: 10px;
+        padding-left: 18px;
+    }
+}
+
+/* 小手機尺寸 (最大 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+        line-height: 1.5;
+    }
+    
+    main {
+        gap: 15px;
+    }
+    
+    .character-card {
+        padding: 15px;
+        border-radius: 10px;
+        border-left-width: 5px;
+    }
+    
+    .character-header h2 {
+        font-size: 1.3rem;
+    }
+    
+    .character-header .title {
+        font-size: 0.85rem;
+        margin: 5px 0 12px;
+    }
+    
+    .content h3 {
+        font-size: 1rem;
+        padding-bottom: 8px;
+        margin-top: 12px;
+    }
+    
+    .content li {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        padding-left: 16px;
+        line-height: 1.5;
+    }
+    
+    .content li::before {
+        font-size: 0.8rem;
+    }
+    
+    strong {
+        font-size: 0.9rem;
+        padding: 1px 3px;
+    }
+}
+

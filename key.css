@@ -1,0 +1,211 @@
+/* 容器樣式 */
+.hobby-collection {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px;
+}
+
+/* 區塊卡片化 */
+.hobby-section {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px); /* 毛玻璃特效 */
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* 標題與標籤 */
+.hobby-header {
+    margin-bottom: 25px;
+    border-bottom: 2px dashed #ddd;
+    padding-bottom: 15px;
+}
+
+.hobby-badge {
+    background: #70a1d8;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hobby-header h2 {
+    margin: 10px 0 0;
+    font-size: 1.6rem;
+    color: #2c3e50;
+}
+
+/* 網格佈局 */
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* 興趣單項樣式 */
+.hobby-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid #f0f0f0;
+    text-align: left;
+}
+
+.hobby-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.hobby-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.hobby-item h3 {
+    font-size: 1.2rem;
+    color: #333;
+    margin: 0 0 10px;
+}
+
+.hobby-item p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* 角色特色色調 */
+#frieren-hobbies { background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%); }
+#fern-hobbies { background: linear-gradient(135deg, #fcfaff 0%, #ffffff 100%); }
+#stark-hobbies { background: linear-gradient(135deg, #fffafa 0%, #ffffff 100%); }
+
+/* 行動端適應 */
+
+/* 平板尺寸 (768px ~ 1024px) */
+@media (max-width: 1024px) {
+    .hobby-collection {
+        max-width: 700px;
+        padding: 15px;
+    }
+    
+    .hobby-section {
+        padding: 25px;
+    }
+    
+    .hobby-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+}
+
+/* 手機尺寸 (最大 768px) */
+@media (max-width: 768px) {
+    .hobby-collection {
+        max-width: 100%;
+        padding: 12px;
+        gap: 30px;
+    }
+    
+    .hobby-section {
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    .hobby-header {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+    
+    .hobby-badge {
+        font-size: 0.75rem;
+        padding: 3px 10px;
+    }
+    
+    .hobby-header h2 {
+        font-size: 1.4rem;
+    }
+    
+    .hobby-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .hobby-item {
+        padding: 18px;
+    }
+    
+    .hobby-icon {
+        font-size: 2.2rem;
+    }
+    
+    .hobby-item h3 {
+        font-size: 1.1rem;
+    }
+    
+    .hobby-item p {
+        font-size: 0.9rem;
+    }
+}
+
+/* 小手機尺寸 (最大 480px) */
+@media (max-width: 480px) {
+    .hobby-collection {
+        padding: 10px;
+        gap: 25px;
+    }
+    
+    .hobby-section {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    .hobby-header {
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+    
+    .hobby-badge {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+    }
+    
+    .hobby-header h2 {
+        font-size: 1.2rem;
+        margin: 8px 0 0;
+    }
+    
+    .hobby-grid {
+        gap: 12px;
+    }
+    
+    .hobby-item {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    .hobby-item:hover {
+        transform: translateY(-5px);
+    }
+    
+    .hobby-icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+    
+    .hobby-item h3 {
+        font-size: 1rem;
+        margin: 0 0 8px;
+    }
+    
+    .hobby-item p {
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+}

@@ -1,0 +1,313 @@
+p{
+    color: rgb(58, 54, 145);
+}
+h1{
+    color: antiquewhite;
+}
+body{
+    background-color: #bcd3e2;
+}
+header, aside, main, footer{
+    border-radius: 30px;
+    margin: 30px;
+    box-shadow: 5px 5px 5px 5px #214055;
+}
+aside, main{
+    margin: 30px 15px;
+}
+
+
+header {
+    margin: auto;
+    width: 80%;
+    height: 200px;
+    background-color: #d88c8c;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+/* 新增樣式:讓導覽列水平排列並去除裝飾 */
+header nav ul {
+    list-style: none; /* 去除列表符號 */
+    padding: 0;
+    margin-top: 20px;
+    display: flex; /* 使選項水平排列 */
+    gap: 15px; /* 增加選項間距 */
+}
+
+header nav ul li a {
+    text-decoration: none; /* 去除超連結底線 */
+    color: white; /* 連結文字顏色 */
+    padding: 10px 15px; /* 增加點擊區域和背景範圍 */
+    border-radius: 5px; /* 輕微圓角 */
+    
+    /* === 關鍵的動畫設定 === */
+    /* 讓所有指定的屬性(例如 background-color)在 0.3 秒內平滑過渡 */
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    
+    /* 初始狀態 */
+    display: block; /* 讓 padding 和背景生效 */
+    background-color: transparent; /* 初始背景透明 */
+}
+
+/* 滑鼠移入時的動畫效果 */
+header nav ul li a:hover {
+    background-color: #c95e5e; /* 移入時的背景顏色 */
+    
+    /* 輕微的縮放效果,讓動畫更明顯 */
+    transform: scale(1.05); 
+    
+    /* 也可以添加陰影來突出選項 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+
+nav ul{
+    display: flex;
+    margin-top: 25px;
+}
+nav ul li{
+    margin: 0 30px;
+    font-size: 1.2em;
+    list-style: none;
+}
+#box1{
+    display: flex;
+    width: 80%;
+    margin: auto;
+}
+aside{
+    width: 25%;
+    height: 600px;
+    background-color: #f3c38c;
+}
+#photo{
+    width: 100px;
+    height: 100px;
+    background-color: #9ac23d;
+    border-radius: 130px;
+    margin: auto;
+    margin-top: 25px;
+    border: 5px #214055 solid;
+    
+    overflow: hidden;
+}
+#photo img{
+    width: 150px;
+    position: relative;
+    right: 15px;
+    bottom: 15px;
+}
+aside p{
+    text-align: center;
+    margin-top: 20px;
+}
+#a_text{
+    padding: 0 20px;
+    text-align: left;
+}
+main{
+    width: 75%;
+    
+    background-color: #e8eeb5;
+}
+.s1 img{
+    width: 50%;
+}
+footer{
+    margin: auto;
+    width: 80%;
+    height: 100px;
+    background-color: #db7d7d;
+}
+main{
+    width: 75%;
+    background-color: #fff;
+    padding: 20px;
+}
+.s1{
+    display: flex;
+    margin: 20px 0;
+}
+.s1 img{
+    width: 50%;
+    display: block;
+}
+.s1:nth-of-type(2){
+    flex-direction: row-reverse;
+}
+.s1:nth-of-type(1) img{
+    margin-right: 20px;
+}
+.s1:nth-of-type(2) img{
+    margin-left: 20px;
+}
+
+/* ===== RWD 響應式設計 ===== */
+
+/* 平板尺寸 (768px ~ 1024px) */
+@media (max-width: 1024px) {
+    header {
+        width: 90%;
+        height: auto;
+        padding: 20px 15px;
+    }
+    
+    header h1 {
+        font-size: 1.5em;
+    }
+    
+    nav ul li {
+        margin: 0 15px;
+        font-size: 1em;
+    }
+    
+    #box1 {
+        width: 90%;
+    }
+    
+    aside {
+        width: 30%;
+    }
+    
+    main {
+        width: 70%;
+    }
+}
+
+/* 手機尺寸 (最大 768px) */
+@media (max-width: 768px) {
+    header {
+        width: 95%;
+        height: auto;
+        padding: 15px 10px;
+    }
+    
+    header h1 {
+        font-size: 1.3em;
+        text-align: center;
+    }
+    
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 15px;
+    }
+    
+    nav ul li {
+        margin: 0 5px;
+        font-size: 0.9em;
+    }
+    
+    header nav ul li a {
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    
+    #box1 {
+        flex-direction: column;
+        width: 95%;
+    }
+    
+    aside {
+        width: 100%;
+        height: auto;
+        margin: 15px 0;
+        padding: 20px 0;
+    }
+    
+    main {
+        width: 100%;
+        margin: 15px 0;
+        padding: 15px;
+    }
+    
+    footer {
+        width: 95%;
+        height: auto;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .s1 {
+        flex-direction: column;
+    }
+    
+    .s1 img {
+        width: 100%;
+        margin: 0 0 15px 0 !important;
+    }
+    
+    .s1:nth-of-type(2) {
+        flex-direction: column;
+    }
+}
+
+/* 小手機尺寸 (最大 480px) */
+@media (max-width: 480px) {
+    header, aside, main, footer {
+        margin: 15px;
+        box-shadow: 3px 3px 3px 3px #214055;
+    }
+    
+    header {
+        width: calc(100% - 30px);
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 1.1em;
+    }
+    
+    header nav ul {
+        gap: 5px;
+    }
+    
+    nav ul li {
+        font-size: 0.8em;
+    }
+    
+    header nav ul li a {
+        padding: 6px 10px;
+        font-size: 0.8em;
+    }
+    
+    #box1 {
+        width: calc(100% - 30px);
+    }
+    
+    #photo {
+        width: 80px;
+        height: 80px;
+        margin-top: 15px;
+    }
+    
+    #photo img {
+        width: 120px;
+        right: 12px;
+        bottom: 12px;
+    }
+    
+    aside p {
+        font-size: 0.9em;
+    }
+    
+    #a_text {
+        padding: 0 15px;
+        font-size: 0.85em;
+    }
+    
+    main {
+        padding: 10px;
+    }
+    
+    footer {
+        width: calc(100% - 30px);
+        padding: 15px;
+    }
+}

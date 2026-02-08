@@ -1,0 +1,208 @@
+/* 容器基礎設定 */
+.member-showcase {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* 區塊間留白增加質感 */
+}
+
+/* 成員區塊布局 */
+.member-section {
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    overflow: hidden;
+    position: relative;
+}
+
+.member-container {
+    display: flex;
+    align-items: center; /* 關鍵：讓照片與文字垂直居中對齊 */
+    gap: 40px;
+}
+
+/* 交錯排版邏輯 */
+.member-section.reverse .member-container {
+    flex-direction: row-reverse;
+}
+
+/* 照片區域樣式 */
+.member-image {
+    flex: 1;
+    min-width: 300px;
+}
+
+.img-frame {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #eee;
+    aspect-ratio: 4 / 5; /* 統一照片比例 */
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 確保圖片不變形 */
+}
+
+.img-deco {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 8px;
+    text-align: center;
+    letter-spacing: 2px;
+}
+
+/* 文字區域樣式 */
+.member-info {
+    flex: 1.5;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #70a1d8;
+    color: #fff;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.member-info h2 {
+    font-size: 2rem;
+    margin: 0 0 5px;
+    color: #2c3e50;
+}
+
+.member-info h2 span {
+    font-size: 1rem;
+    color: #999;
+    font-weight: normal;
+}
+
+.role-desc {
+    font-weight: bold;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.stats {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.stats li {
+    padding: 5px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.95rem;
+}
+
+.bio {
+    line-height: 1.8;
+    color: #666;
+}
+
+/* 角色主題色 */
+.frieren-theme { border-top: 6px solid #a2d2ff; }
+.fern-theme { border-top: 6px solid #9b59b6; }
+.stark-theme { border-top: 6px solid #e74c3c; }
+
+/* 響應式:手機版變回上下堆疊 */
+@media (max-width: 1024px) {
+    .member-container {
+        gap: 30px;
+    }
+    
+    .member-image {
+        min-width: 250px;
+    }
+    
+    .member-section {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .member-container, .member-section.reverse .member-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .member-image { 
+        width: 100%; 
+        min-width: unset;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+    
+    .member-section {
+        padding: 25px 15px;
+    }
+    
+    .member-info h2 {
+        font-size: 1.6rem;
+    }
+    
+    .stats li { 
+        border-bottom: none;
+        text-align: left;
+    }
+    
+    .badge {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .member-showcase {
+        gap: 40px;
+    }
+    
+    .member-section {
+        padding: 20px 12px;
+        border-radius: 15px;
+    }
+    
+    .member-container {
+        gap: 20px;
+    }
+    
+    .member-info h2 {
+        font-size: 1.4rem;
+    }
+    
+    .member-info h2 span {
+        font-size: 0.9rem;
+        display: block;
+        margin-top: 5px;
+    }
+    
+    .role-desc {
+        font-size: 0.9rem;
+    }
+    
+    .stats li {
+        font-size: 0.85rem;
+        padding: 3px 0;
+    }
+    
+    .bio {
+        font-size: 0.9rem;
+        line-height: 1.7;
+    }
+    
+    .img-deco {
+        font-size: 0.7rem;
+        padding: 6px;
+    }
+}

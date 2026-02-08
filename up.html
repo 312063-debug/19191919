@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="up.css">
+</head>
+<body>
+    <header>
+        <h1><a href="about.html">處二孝 19 鄭丞宏</a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">關於我</a></li>
+                <li><a href="like.html">我的專長</a></li>
+                <li><a href="key.html">我的興趣</a></li>
+                <li><a href="up.html">我的相簿</a></li>
+                <li><a href="good.html">聯絡我</a></li>
+                
+                
+            </ul>
+        </nav>
+    </header>
+<div id="box1">
+    <aside>
+        <div id="photo">
+            <img src="123.jpg" alt="">
+        </div>
+        <p><b>姓名：</b>芙莉蓮</p>
+        <p>出自葬送的芙莉蓮</p>
+        <p><b>能力：未知</b></p>
+        <p id="a_text">雖然這部沒比其他少年漫畫有熱血 打鬥 刺激 但這部卻告訴我們生命的流逝和意義 也繼給不滅的你在日本大受好評 是個讓人深思的神作</p>
+    </aside>
+    <main>
+        <section class="gallery-header">
+            <h2>我的相簿</h2>
+            <p>探索我們精選的視覺饗宴。</p>
+        </section>
+   
+        <section class="image-gallery">
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="img\321.jpg" alt="芙莉蓮" data-full="img\321.jpg">
+                    <div class="caption">芙莉蓮</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img\7519060.jpg" alt="欣梅爾" data-full="img\7519060.jpg">
+                    <div class="caption">欣梅爾</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img\456.jpg" alt="費倫" data-full="img\456.jpg">
+                    <div class="caption">費倫</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img\789.jpg"alt="修塔爾克" data-full="img\789.jpg">
+                    <div class="caption">修塔爾克</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img\654.jpg" alt="海塔" data-full="img\654.jpg">
+                    <div class="caption">海塔</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="img\987.jpg" alt="艾冉" data-full="img\987.jpg">
+                    <div class="caption">艾冉</div>
+                </div>
+                </div>
+        </section>
+   
+        <div id="lightbox" class="lightbox">
+            <span class="close-btn">&times;</span>
+            <img class="lightbox-content" id="lightbox-img" src="" alt="">
+            <div id="lightbox-caption" class="lightbox-caption"></div>
+        </div>
+    </main>
+   
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryItems = document.querySelectorAll('.gallery-item img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const closeBtn = document.querySelector('.close-btn');
+   
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    lightbox.style.display = 'flex';
+                    lightboxImg.src = item.dataset.full; // 使用 data-full 屬性獲取大圖連結
+                    lightboxCaption.innerHTML = item.alt;
+                });
+            });
+   
+            closeBtn.addEventListener('click', () => {
+                lightbox.style.display = 'none';
+            });
+   
+            // 點擊燈箱外部區域也關閉
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.style.display = 'none';
+                }
+            });
+   
+            // 鍵盤 ESC 關閉燈箱
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.style.display === 'flex') {
+                    lightbox.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+</div>
+    <footer>
+        <p>版權宣告</p>
+    </footer>
+    
+</body>
+</html>
